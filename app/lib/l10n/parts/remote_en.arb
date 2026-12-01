@@ -477,5 +477,43 @@
   "remoteCompactHistory": "Compact history",
   "remoteErrHistoryModeChanged": "This host no longer supports compact history. Switch hosts and back, or restart the app to reload.",
   "remoteCompactHistoryHint": "Trims tool details in older messages while keeping live replies and approvals intact.\n\nApplies after switching hosts or restarting the app; older hosts still send full history.",
-  "searchKwRemoteCompactHistory": "compact slim lite history tools transfer bandwidth remote"
+  "searchKwRemoteCompactHistory": "compact slim lite history tools transfer bandwidth remote",
+  "remoteDirectSection": "Direct servers",
+  "remoteDirectSectionHint": "An already-running dsh web, reached by its address + access token (reverse proxy or frp)",
+  "remoteDirectAdd": "Add a direct server",
+  "remoteDirectEmpty": "No direct servers yet",
+  "remoteDirectName": "Connection name",
+  "remoteDirectNameHint": "Home server",
+  "remoteDirectUrl": "Server address",
+  "remoteDirectUrlHint": "https://dsh.example.com or http://1.2.3.4:8080",
+  "remoteDirectUrlNote": "http:// and https:// both work; you can paste the whole line dsh web printed",
+  "remoteDirectUrlInvalid": "That server address is not usable",
+  "remoteDirectToken": "Access token",
+  "remoteDirectTokenHint": "Paste the token dsh web printed at startup",
+  "remoteDirectPaste": "Paste from clipboard",
+  "remoteDirectTokenRequired": "Enter the access token",
+  "remoteDirectShowToken": "Show token",
+  "remoteDirectHideToken": "Hide token",
+  "remoteDirectEdit": "Edit direct server",
+  "remoteDirectDelete": "Delete connection",
+  "remoteDirectDeleteBody": "Delete \"{name}\"? Its saved token and login cookie are removed too.",
+  "@remoteDirectDeleteBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteDirectTesting": "Testing the connection",
+  "remoteDirectTestOk": "Connected · {ms} ms",
+  "@remoteDirectTestOk": {
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteDirectTestFail": "Connection failed",
+  "remoteDirectHelp": "Run dsh web on the server and expose it with nginx or frp (HTTP or HTTPS), then enter the address plus the token dsh web printed. The first connection trades the token for a 30-day login cookie kept in the phone's encrypted storage.",
+  "webDirectUnavailable": "This host is itself a web page: open its address in a browser"
 }

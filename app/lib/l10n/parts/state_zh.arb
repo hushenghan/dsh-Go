@@ -789,5 +789,14 @@
   "statePasteEmpty": "剪贴板里没有可粘贴的文字",
   "statePasteDenied": "未获粘贴权限，请再点一次「粘贴」",
   "statePasteBusy": "粘贴弹窗还没关好，请先完成或取消再试",
-  "statePasteFailed": "读不到剪贴板，请重试或手动输入"
+  "statePasteFailed": "读不到剪贴板，请重试或手动输入",
+  "stateDirectHost": "直连服务器",
+  "stateHostDirectLabel": "{name} · 直连",
+  "@stateHostDirectLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

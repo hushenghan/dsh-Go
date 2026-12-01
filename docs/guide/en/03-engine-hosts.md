@@ -114,6 +114,21 @@ Managed mode refuses to replace a live instance whose start command differs or l
 
 To change or delete a host, tap **Edit** next to it to open **Edit host**; **Delete this host** is at the bottom. Deleting removes only the settings, password, key and launch token saved on this phone; DSH and chats on the host stay.
 
+## Add a direct server
+
+If `dsh web` is already running on that machine and something like an nginx reverse proxy or frp has exposed it, so a browser can open its address directly, you need neither SSH nor a DSH Remote account.
+
+1. On the remote hosts page, tap **Add a direct server**.
+2. Enter the **Server address**: `https://dsh.example.com` and `http://1.2.3.4:8080` both work. You can also paste the whole `dsh web: http://…/?token=…` line that `dsh web` printed into the address field; the address and token are both picked up.
+3. Enter the **Access token**: the launch token `dsh web` printed. Tap **Test connection** to try it before **Save**.
+4. Select it in the host list. Chats, workspaces and plugins come from that host.
+
+The first connection trades the token for a 30-day login cookie kept in the phone's encrypted storage. After that, even if the remote `dsh web` restarts and the launch token changes, the saved cookie reconnects without the token.
+
+Enter only the host and port, with no path (`/dsh`-style subpaths are not supported). `http://` sends the token in clear over the network, so prefer HTTPS on a public address; an frp setup that only exposes an HTTP port works too, as long as you know that.
+
+To change or delete a host, tap **Edit** next to it; deleting also clears the token and login cookie saved on this phone. DSH and chats on the host stay.
+
 ## DSH Remote
 
 No network setup, end-to-end encrypted. Good for computers on another network.

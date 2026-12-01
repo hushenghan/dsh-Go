@@ -36426,6 +36426,150 @@ abstract class L10n {
   /// **'精简 简洁 历史 工具 传输 流量 远程 compact slim lite'**
   String get searchKwRemoteCompactHistory;
 
+  /// No description provided for @remoteDirectSection.
+  ///
+  /// In zh, this message translates to:
+  /// **'直连服务器'**
+  String get remoteDirectSection;
+
+  /// No description provided for @remoteDirectSectionHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'已在运行的 dsh web，用地址 + 访问 Token 直连（反向代理或 frp 均可）'**
+  String get remoteDirectSectionHint;
+
+  /// No description provided for @remoteDirectAdd.
+  ///
+  /// In zh, this message translates to:
+  /// **'添加直连服务器'**
+  String get remoteDirectAdd;
+
+  /// No description provided for @remoteDirectEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有直连服务器'**
+  String get remoteDirectEmpty;
+
+  /// No description provided for @remoteDirectName.
+  ///
+  /// In zh, this message translates to:
+  /// **'连接名称'**
+  String get remoteDirectName;
+
+  /// No description provided for @remoteDirectNameHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'家里的服务器'**
+  String get remoteDirectNameHint;
+
+  /// No description provided for @remoteDirectUrl.
+  ///
+  /// In zh, this message translates to:
+  /// **'服务器地址'**
+  String get remoteDirectUrl;
+
+  /// No description provided for @remoteDirectUrlHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'https://dsh.example.com 或 http://1.2.3.4:8080'**
+  String get remoteDirectUrlHint;
+
+  /// No description provided for @remoteDirectUrlNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'支持 http://、https://，也可直接粘贴 dsh web 打印的整条链接'**
+  String get remoteDirectUrlNote;
+
+  /// No description provided for @remoteDirectUrlInvalid.
+  ///
+  /// In zh, this message translates to:
+  /// **'服务器地址无效'**
+  String get remoteDirectUrlInvalid;
+
+  /// No description provided for @remoteDirectToken.
+  ///
+  /// In zh, this message translates to:
+  /// **'访问 Token'**
+  String get remoteDirectToken;
+
+  /// No description provided for @remoteDirectTokenHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'粘贴 dsh web 启动时打印的 Token'**
+  String get remoteDirectTokenHint;
+
+  /// No description provided for @remoteDirectPaste.
+  ///
+  /// In zh, this message translates to:
+  /// **'从剪贴板粘贴'**
+  String get remoteDirectPaste;
+
+  /// No description provided for @remoteDirectTokenRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请填写访问 Token'**
+  String get remoteDirectTokenRequired;
+
+  /// No description provided for @remoteDirectShowToken.
+  ///
+  /// In zh, this message translates to:
+  /// **'显示 Token'**
+  String get remoteDirectShowToken;
+
+  /// No description provided for @remoteDirectHideToken.
+  ///
+  /// In zh, this message translates to:
+  /// **'隐藏 Token'**
+  String get remoteDirectHideToken;
+
+  /// No description provided for @remoteDirectEdit.
+  ///
+  /// In zh, this message translates to:
+  /// **'编辑直连服务器'**
+  String get remoteDirectEdit;
+
+  /// No description provided for @remoteDirectDelete.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除连接'**
+  String get remoteDirectDelete;
+
+  /// No description provided for @remoteDirectDeleteBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除「{name}」？已保存的 Token 和登录凭据也会删除。'**
+  String remoteDirectDeleteBody(String name);
+
+  /// No description provided for @remoteDirectTesting.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在测试连接'**
+  String get remoteDirectTesting;
+
+  /// No description provided for @remoteDirectTestOk.
+  ///
+  /// In zh, this message translates to:
+  /// **'连接成功 · {ms} ms'**
+  String remoteDirectTestOk(int ms);
+
+  /// No description provided for @remoteDirectTestFail.
+  ///
+  /// In zh, this message translates to:
+  /// **'连接失败'**
+  String get remoteDirectTestFail;
+
+  /// No description provided for @remoteDirectHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'在服务器上运行 dsh web，用 nginx 反代或 frp 把它映射到公网（HTTP 或 HTTPS 都行），再把地址和 dsh web 打印的访问 Token 填在这里。首次连接会用 Token 换一个 30 天的登录凭据，保存在手机的加密存储里。'**
+  String get remoteDirectHelp;
+
+  /// No description provided for @webDirectUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'这台主机本身就是网页版，可用浏览器直接打开它的地址'**
+  String get webDirectUnavailable;
+
   /// No description provided for @remotePairEntry.
   ///
   /// In zh, this message translates to:
@@ -37799,6 +37943,12 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'左滑,快捷入口,手势,滑动,目录,自定义目录,快捷,常用入口'**
   String get searchKwQuickPanel;
+
+  /// No description provided for @searchKwAddDirectHost.
+  ///
+  /// In zh, this message translates to:
+  /// **'直连,直连服务器,反向代理,frp,公网,HTTPS,HTTP,令牌,Token'**
+  String get searchKwAddDirectHost;
 
   /// No description provided for @selfUpdateTransport.
   ///
@@ -43115,6 +43265,18 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'读不到剪贴板，请重试或手动输入'**
   String get statePasteFailed;
+
+  /// No description provided for @stateDirectHost.
+  ///
+  /// In zh, this message translates to:
+  /// **'直连服务器'**
+  String get stateDirectHost;
+
+  /// No description provided for @stateHostDirectLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'{name} · 直连'**
+  String stateHostDirectLabel(String name);
 
   /// No description provided for @systemActionsTitle.
   ///

@@ -19842,6 +19842,83 @@ class L10nZh extends L10n {
   String get searchKwRemoteCompactHistory => '精简 简洁 历史 工具 传输 流量 远程 compact slim lite';
 
   @override
+  String get remoteDirectSection => '直连服务器';
+
+  @override
+  String get remoteDirectSectionHint => '已在运行的 dsh web，用地址 + 访问 Token 直连（反向代理或 frp 均可）';
+
+  @override
+  String get remoteDirectAdd => '添加直连服务器';
+
+  @override
+  String get remoteDirectEmpty => '还没有直连服务器';
+
+  @override
+  String get remoteDirectName => '连接名称';
+
+  @override
+  String get remoteDirectNameHint => '家里的服务器';
+
+  @override
+  String get remoteDirectUrl => '服务器地址';
+
+  @override
+  String get remoteDirectUrlHint => 'https://dsh.example.com 或 http://1.2.3.4:8080';
+
+  @override
+  String get remoteDirectUrlNote => '支持 http://、https://，也可直接粘贴 dsh web 打印的整条链接';
+
+  @override
+  String get remoteDirectUrlInvalid => '服务器地址无效';
+
+  @override
+  String get remoteDirectToken => '访问 Token';
+
+  @override
+  String get remoteDirectTokenHint => '粘贴 dsh web 启动时打印的 Token';
+
+  @override
+  String get remoteDirectPaste => '从剪贴板粘贴';
+
+  @override
+  String get remoteDirectTokenRequired => '请填写访问 Token';
+
+  @override
+  String get remoteDirectShowToken => '显示 Token';
+
+  @override
+  String get remoteDirectHideToken => '隐藏 Token';
+
+  @override
+  String get remoteDirectEdit => '编辑直连服务器';
+
+  @override
+  String get remoteDirectDelete => '删除连接';
+
+  @override
+  String remoteDirectDeleteBody(String name) {
+    return '删除「$name」？已保存的 Token 和登录凭据也会删除。';
+  }
+
+  @override
+  String get remoteDirectTesting => '正在测试连接';
+
+  @override
+  String remoteDirectTestOk(int ms) {
+    return '连接成功 · $ms ms';
+  }
+
+  @override
+  String get remoteDirectTestFail => '连接失败';
+
+  @override
+  String get remoteDirectHelp =>
+      '在服务器上运行 dsh web，用 nginx 反代或 frp 把它映射到公网（HTTP 或 HTTPS 都行），再把地址和 dsh web 打印的访问 Token 填在这里。首次连接会用 Token 换一个 30 天的登录凭据，保存在手机的加密存储里。';
+
+  @override
+  String get webDirectUnavailable => '这台主机本身就是网页版，可用浏览器直接打开它的地址';
+
+  @override
   String get remotePairEntry => '扫码配对电脑';
 
   @override
@@ -20547,6 +20624,9 @@ class L10nZh extends L10n {
 
   @override
   String get searchKwQuickPanel => '左滑,快捷入口,手势,滑动,目录,自定义目录,快捷,常用入口';
+
+  @override
+  String get searchKwAddDirectHost => '直连,直连服务器,反向代理,frp,公网,HTTPS,HTTP,令牌,Token';
 
   @override
   String get selfUpdateTransport => '安装路线';
@@ -23456,6 +23536,14 @@ class L10nZh extends L10n {
 
   @override
   String get statePasteFailed => '读不到剪贴板，请重试或手动输入';
+
+  @override
+  String get stateDirectHost => '直连服务器';
+
+  @override
+  String stateHostDirectLabel(String name) {
+    return '$name · 直连';
+  }
 
   @override
   String get systemActionsTitle => '系统操作';

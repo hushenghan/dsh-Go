@@ -87,6 +87,11 @@ final dshWebAccessProvider = Provider.autoDispose<DshWebAccess>((ref) {
         return NoDshWeb(appL10n.webConnectHostFirst(name));
       }
       return SshDshWeb(localWebUri('http://127.0.0.1:$port', token), name);
+    case HostKind.direct:
+      // This host is itself a DSH Web page at its published URL: the phone has
+      // the chat, and the browser opens the page. The app's cookie cannot be
+      // handed to a WebView, so there is nothing to open here.
+      return NoDshWeb(appL10n.webDirectUnavailable);
   }
 });
 

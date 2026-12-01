@@ -2,11 +2,13 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io' show Platform;
 
+import 'package:dsh_client/dsh_client.dart' show DshCookie;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../l10n/l10n.dart';
+import '../remote/direct/direct_host_config.dart';
 import '../remote/link_status.dart';
 import '../remote/relay/dsh_remote_backend.dart';
 import 'android_features.dart';
@@ -23,13 +25,15 @@ export '../remote/link_status.dart' show HostLinkStatus, HostLinkPhase, HostLink
 export '../remote/ssh/ssh_transport.dart' show PresentedHostKey;
 export '../remote/relay/relay_backend.dart' show RelayHost, RelayTrust, RelayUser;
 export '../remote/ssh/ssh_host_config.dart';
+export '../remote/direct/direct_host_config.dart';
 
-/// The three kinds of DSH host the app can talk to.
-enum HostKind { local, ssh, relay }
+/// The kinds of DSH host the app can talk to.
+enum HostKind { local, ssh, relay, direct }
 
-/// Identifies a host: the on-device engine, a saved SSH host, or a relay
-/// (ds-harness-remote) device. Equality is by kind + id; [name] is only a
-/// cached display name for relay hosts (their list lives on the server).
+/// Identifies a host: the on-device engine, a saved SSH host, a relay
+/// (ds-harness-remote) device, or a direct host (an already-running `dsh web`
+/// reached by its published URL and token). Equality is by kind + id; [name] is
+/// only a cached display name for relay and direct hosts.
 class HostRef {
   const HostRef._(this.kind, this.id, [this.name]);
 
@@ -38,6 +42,8 @@ class HostRef {
   const HostRef.ssh(String id) : this._(HostKind.ssh, id);
 
   const HostRef.relay(String id, {String? name}) : this._(HostKind.relay, id, name);
+
+  const HostRef.direct(String id, {String? name}) : this._(HostKind.direct, id, name);
 
   final HostKind kind;
   final String id;
@@ -58,6 +64,7 @@ class HostRef {
       return switch (map['kind']) {
         'ssh' => HostRef.ssh(id),
         'relay' => HostRef.relay(id, name: name is String ? name : null),
+        'direct' => HostRef.direct(id, name: name is String ? name : null),
         _ => local,
       };
     } catch (_) {
@@ -80,6 +87,7 @@ String hostLabel(HostKind kind, String? name) => switch (kind) {
   HostKind.local => appL10n.commonThisPhone,
   HostKind.ssh => '${_short(name ?? appL10n.stateSshHost)} · SSH',
   HostKind.relay => appL10n.stateHostRemoteLabel(_short(name ?? appL10n.commonRemoteHost)),
+  HostKind.direct => appL10n.stateHostDirectLabel(_short(name ?? appL10n.stateDirectHost)),
 };
 
 String _short(String name) {
@@ -92,12 +100,18 @@ String _short(String name) {
 /// Keystore-backed in the app; tests override with [MemorySecretStore].
 final secretStoreProvider = Provider<SecretStore>((ref) => SecureSecretStore());
 
-// ── Saved SSH hosts ──────────────────────────────────────────────────────────
+// ── Saved hosts ──────────────────────────────────────────────────────────────
 
 class HostsState {
-  const HostsState({this.ssh = const [], this.loaded = false, this.readError});
+  const HostsState({this.ssh = const [], this.direct = const [], this.loaded = false, this.readError});
 
   final List<SshHostConfig> ssh;
+
+  /// Saved direct hosts (an already-running `dsh web` at its URL + token), see
+  /// [DirectHostConfig]. Secrets are not in here: they live in the
+  /// [SecretStore].
+  final List<DirectHostConfig> direct;
+
   final bool loaded;
   final AsyncError<Never>? readError;
 
@@ -107,11 +121,19 @@ class HostsState {
     }
     return null;
   }
+
+  DirectHostConfig? directById(String id) {
+    for (final h in direct) {
+      if (h.id == id) return h;
+    }
+    return null;
+  }
 }
 
-/// Saved SSH hosts: configs in SharedPreferences, secrets in [SecretStore].
+/// Saved hosts: configs in SharedPreferences, secrets in [SecretStore].
 class HostsController extends Notifier<HostsState> {
   static const prefsKey = 'remote_ssh_hosts';
+  static const directPrefsKey = 'remote_direct_hosts';
 
   SecretStore get _secrets => ref.read(secretStoreProvider);
   Future<void>? _loadAttempt;
@@ -128,8 +150,10 @@ class HostsController extends Notifier<HostsState> {
   Future<void> _load() async {
     final owner = ref;
     final String? raw;
+    final SharedPreferences prefs;
     try {
-      raw = (await SharedPreferences.getInstance()).getString(prefsKey);
+      prefs = await SharedPreferences.getInstance();
+      raw = prefs.getString(prefsKey);
     } catch (error, stack) {
       // An unreadable store may still contain hosts. Keep that distinct from a missing host.
       if (owner.mounted) {
@@ -140,15 +164,21 @@ class HostsController extends Notifier<HostsState> {
     }
 
     var hosts = const <SshHostConfig>[];
+    var direct = const <DirectHostConfig>[];
     try {
       if (raw != null) {
         final list = jsonDecode(raw);
         if (list is List) hosts = list.map(SshHostConfig.fromJson).whereType<SshHostConfig>().toList();
       }
+      final rawDirect = prefs.getString(directPrefsKey);
+      if (rawDirect != null) {
+        final list = jsonDecode(rawDirect);
+        if (list is List) direct = list.map(DirectHostConfig.fromJson).whereType<DirectHostConfig>().toList();
+      }
     } catch (_) {
       // Keep the existing fallback for corrupt JSON in a readable store.
     }
-    if (owner.mounted) state = HostsState(ssh: hosts, loaded: true);
+    if (owner.mounted) state = HostsState(ssh: hosts, direct: direct, loaded: true);
   }
 
   Future<bool> _waitForSnapshot() async {
@@ -158,10 +188,20 @@ class HostsController extends Notifier<HostsState> {
   }
 
   Future<bool> _persist(List<SshHostConfig> hosts) async {
-    state = HostsState(ssh: List.unmodifiable(hosts), loaded: true);
+    state = HostsState(ssh: List.unmodifiable(hosts), direct: state.direct, loaded: true);
     try {
       final prefs = await SharedPreferences.getInstance();
       return await prefs.setString(prefsKey, jsonEncode([for (final h in hosts) h.toJson()]));
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<bool> _persistDirect(List<DirectHostConfig> hosts) async {
+    state = HostsState(ssh: state.ssh, direct: List.unmodifiable(hosts), loaded: true);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      return await prefs.setString(directPrefsKey, jsonEncode([for (final h in hosts) h.toJson()]));
     } catch (_) {
       return false;
     }
@@ -253,6 +293,73 @@ class HostsController extends Notifier<HostsState> {
     }
     unawaited(ref.read(activeHostProvider.notifier).forget((h) => h == HostRef.ssh(id)));
     return saved;
+  }
+
+  // ── Direct hosts (an already-running dsh web: URL + token) ─────────────────
+
+  /// Adds or replaces [config] and, when [secrets] is given, writes the token
+  /// and the cookie it already minted. Returns the preferences write result.
+  Future<bool> saveDirect(DirectHostConfig config, {DirectSecrets? secrets}) async {
+    if (!await _waitForSnapshot()) return false;
+    ref.read(readListCredentialEpochProvider.notifier).advance();
+    if (secrets != null) await _writeDirectSecrets(config.id, secrets);
+    final hosts = [...state.direct];
+    final index = hosts.indexWhere((h) => h.id == config.id);
+    if (index >= 0) {
+      hosts[index] = config;
+    } else {
+      hosts.add(config);
+    }
+    return _persistDirect(hosts);
+  }
+
+  /// The stored token and cookie for [id]; empty secrets when the host is gone.
+  Future<DirectSecrets> loadDirectSecrets(String id) async {
+    Future<String?> get(String key) async {
+      try {
+        return await _secrets.read(key);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    return DirectSecrets(
+      token: await get(DirectSecretKeys.token(id)) ?? '',
+      cookie: decodeDirectCookie(await get(DirectSecretKeys.cookie(id))),
+    );
+  }
+
+  /// Remembers a freshly minted session cookie so the next start skips the
+  /// login. Best effort: a store failure only costs one login later.
+  Future<void> saveDirectCookie(String id, DshCookie cookie) async {
+    try {
+      await _secrets.write(DirectSecretKeys.cookie(id), encodeDirectCookie(cookie));
+    } catch (_) {}
+  }
+
+  Future<void> _writeDirectSecrets(String id, DirectSecrets secrets) async {
+    Future<void> put(String key, String? value) async {
+      if (value == null || value.isEmpty) {
+        await _secrets.delete(key);
+      } else {
+        await _secrets.write(key, value);
+      }
+    }
+
+    await put(DirectSecretKeys.token(id), secrets.token.trim());
+    await put(DirectSecretKeys.cookie(id), secrets.cookie == null ? null : encodeDirectCookie(secrets.cookie!));
+  }
+
+  /// Removes the host and its token/cookie; switches back to 本机 if it was active.
+  Future<void> removeDirect(String id) async {
+    if (!await _waitForSnapshot()) return;
+    await _persistDirect([...state.direct.where((h) => h.id != id)]);
+    for (final key in [DirectSecretKeys.token(id), DirectSecretKeys.cookie(id)]) {
+      try {
+        await _secrets.delete(key);
+      } catch (_) {}
+    }
+    unawaited(ref.read(activeHostProvider.notifier).forget((h) => h == HostRef.direct(id)));
   }
 
   /// Trust on first use: remembers the key the person accepted.

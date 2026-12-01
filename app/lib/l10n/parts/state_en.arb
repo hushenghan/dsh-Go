@@ -379,5 +379,14 @@
   "statePasteEmpty": "No text on the clipboard to paste",
   "statePasteDenied": "Paste wasn’t allowed. Tap Paste again.",
   "statePasteBusy": "The paste prompt is still closing. Finish or cancel it, then retry.",
-  "statePasteFailed": "Couldn’t read clipboard. Retry or type it in."
+  "statePasteFailed": "Couldn’t read clipboard. Retry or type it in.",
+  "stateDirectHost": "Direct server",
+  "stateHostDirectLabel": "{name} · Direct",
+  "@stateHostDirectLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }
