@@ -1074,5 +1074,43 @@
   "remoteCompactHistory": "精简历史",
   "remoteErrHistoryModeChanged": "主机已不支持精简历史，请切换到其他主机后再连回来，或重启 App，重新加载历史",
   "remoteCompactHistoryHint": "支持的 DSH Remote 主机会精简历史工具详情，实时回复和审批不变。切换主机或重启 App 后生效；旧主机仍传输完整历史。",
-  "searchKwRemoteCompactHistory": "精简 简洁 历史 工具 传输 流量 远程 compact slim lite"
+  "searchKwRemoteCompactHistory": "精简 简洁 历史 工具 传输 流量 远程 compact slim lite",
+  "remoteDirectSection": "直连服务器",
+  "remoteDirectSectionHint": "已在运行的 dsh web，用地址 + 访问 Token 直连（反向代理或 frp 均可）",
+  "remoteDirectAdd": "添加直连服务器",
+  "remoteDirectEmpty": "还没有直连服务器",
+  "remoteDirectName": "连接名称",
+  "remoteDirectNameHint": "家里的服务器",
+  "remoteDirectUrl": "服务器地址",
+  "remoteDirectUrlHint": "https://dsh.example.com 或 http://1.2.3.4:8080",
+  "remoteDirectUrlNote": "支持 http://、https://，也可直接粘贴 dsh web 打印的整条链接",
+  "remoteDirectUrlInvalid": "服务器地址无效",
+  "remoteDirectToken": "访问 Token",
+  "remoteDirectTokenHint": "粘贴 dsh web 启动时打印的 Token",
+  "remoteDirectPaste": "从剪贴板粘贴",
+  "remoteDirectTokenRequired": "请填写访问 Token",
+  "remoteDirectShowToken": "显示 Token",
+  "remoteDirectHideToken": "隐藏 Token",
+  "remoteDirectEdit": "编辑直连服务器",
+  "remoteDirectDelete": "删除连接",
+  "remoteDirectDeleteBody": "删除「{name}」？已保存的 Token 和登录凭据也会删除。",
+  "@remoteDirectDeleteBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteDirectTesting": "正在测试连接",
+  "remoteDirectTestOk": "连接成功 · {ms} ms",
+  "@remoteDirectTestOk": {
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteDirectTestFail": "连接失败",
+  "remoteDirectHelp": "在服务器上运行 dsh web，用 nginx 反代或 frp 把它映射到公网（HTTP 或 HTTPS 都行），再把地址和 dsh web 打印的访问 Token 填在这里。首次连接会用 Token 换一个 30 天的登录凭据，保存在手机的加密存储里。",
+  "webDirectUnavailable": "这台主机本身就是网页版，可用浏览器直接打开它的地址"
 }

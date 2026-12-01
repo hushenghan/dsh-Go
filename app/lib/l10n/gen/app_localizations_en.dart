@@ -19933,6 +19933,84 @@ class L10nEn extends L10n {
   String get searchKwRemoteCompactHistory => 'compact slim lite history tools transfer bandwidth remote';
 
   @override
+  String get remoteDirectSection => 'Direct servers';
+
+  @override
+  String get remoteDirectSectionHint =>
+      'An already-running dsh web, reached by its address + access token (reverse proxy or frp)';
+
+  @override
+  String get remoteDirectAdd => 'Add a direct server';
+
+  @override
+  String get remoteDirectEmpty => 'No direct servers yet';
+
+  @override
+  String get remoteDirectName => 'Connection name';
+
+  @override
+  String get remoteDirectNameHint => 'Home server';
+
+  @override
+  String get remoteDirectUrl => 'Server address';
+
+  @override
+  String get remoteDirectUrlHint => 'https://dsh.example.com or http://1.2.3.4:8080';
+
+  @override
+  String get remoteDirectUrlNote => 'http:// and https:// both work; you can paste the whole line dsh web printed';
+
+  @override
+  String get remoteDirectUrlInvalid => 'That server address is not usable';
+
+  @override
+  String get remoteDirectToken => 'Access token';
+
+  @override
+  String get remoteDirectTokenHint => 'Paste the token dsh web printed at startup';
+
+  @override
+  String get remoteDirectPaste => 'Paste from clipboard';
+
+  @override
+  String get remoteDirectTokenRequired => 'Enter the access token';
+
+  @override
+  String get remoteDirectShowToken => 'Show token';
+
+  @override
+  String get remoteDirectHideToken => 'Hide token';
+
+  @override
+  String get remoteDirectEdit => 'Edit direct server';
+
+  @override
+  String get remoteDirectDelete => 'Delete connection';
+
+  @override
+  String remoteDirectDeleteBody(String name) {
+    return 'Delete \"$name\"? Its saved token and login cookie are removed too.';
+  }
+
+  @override
+  String get remoteDirectTesting => 'Testing the connection';
+
+  @override
+  String remoteDirectTestOk(int ms) {
+    return 'Connected · $ms ms';
+  }
+
+  @override
+  String get remoteDirectTestFail => 'Connection failed';
+
+  @override
+  String get remoteDirectHelp =>
+      'Run dsh web on the server and expose it with nginx or frp (HTTP or HTTPS), then enter the address plus the token dsh web printed. The first connection trades the token for a 30-day login cookie kept in the phone\'s encrypted storage.';
+
+  @override
+  String get webDirectUnavailable => 'This host is itself a web page: open its address in a browser';
+
+  @override
   String get remotePairEntry => 'Pair a computer by scanning';
 
   @override
@@ -20668,6 +20746,9 @@ class L10nEn extends L10n {
 
   @override
   String get searchKwQuickPanel => 'swipe,left swipe,shortcuts,gesture,quick panel,quick access';
+
+  @override
+  String get searchKwAddDirectHost => 'direct,direct server,reverse proxy,frp,public,https,http,token';
 
   @override
   String get selfUpdateTransport => 'Installation route';
@@ -23800,6 +23881,14 @@ class L10nEn extends L10n {
 
   @override
   String get statePasteFailed => 'Could not read the clipboard. Try again or enter the text manually.';
+
+  @override
+  String get stateDirectHost => 'Direct server';
+
+  @override
+  String stateHostDirectLabel(String name) {
+    return '$name · Direct';
+  }
 
   @override
   String get systemActionsTitle => 'System actions';

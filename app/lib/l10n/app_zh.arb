@@ -11347,6 +11347,44 @@
   "remoteErrHistoryModeChanged": "主机已不支持精简历史，请切换到其他主机后再连回来，或重启 App，重新加载历史",
   "remoteCompactHistoryHint": "支持的 DSH Remote 主机会精简历史工具详情，实时回复和审批不变。切换主机或重启 App 后生效；旧主机仍传输完整历史。",
   "searchKwRemoteCompactHistory": "精简 简洁 历史 工具 传输 流量 远程 compact slim lite",
+  "remoteDirectSection": "直连服务器",
+  "remoteDirectSectionHint": "已在运行的 dsh web，用地址 + 访问 Token 直连（反向代理或 frp 均可）",
+  "remoteDirectAdd": "添加直连服务器",
+  "remoteDirectEmpty": "还没有直连服务器",
+  "remoteDirectName": "连接名称",
+  "remoteDirectNameHint": "家里的服务器",
+  "remoteDirectUrl": "服务器地址",
+  "remoteDirectUrlHint": "https://dsh.example.com 或 http://1.2.3.4:8080",
+  "remoteDirectUrlNote": "支持 http://、https://，也可直接粘贴 dsh web 打印的整条链接",
+  "remoteDirectUrlInvalid": "服务器地址无效",
+  "remoteDirectToken": "访问 Token",
+  "remoteDirectTokenHint": "粘贴 dsh web 启动时打印的 Token",
+  "remoteDirectPaste": "从剪贴板粘贴",
+  "remoteDirectTokenRequired": "请填写访问 Token",
+  "remoteDirectShowToken": "显示 Token",
+  "remoteDirectHideToken": "隐藏 Token",
+  "remoteDirectEdit": "编辑直连服务器",
+  "remoteDirectDelete": "删除连接",
+  "remoteDirectDeleteBody": "删除「{name}」？已保存的 Token 和登录凭据也会删除。",
+  "@remoteDirectDeleteBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteDirectTesting": "正在测试连接",
+  "remoteDirectTestOk": "连接成功 · {ms} ms",
+  "@remoteDirectTestOk": {
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteDirectTestFail": "连接失败",
+  "remoteDirectHelp": "在服务器上运行 dsh web，用 nginx 反代或 frp 把它映射到公网（HTTP 或 HTTPS 都行），再把地址和 dsh web 打印的访问 Token 填在这里。首次连接会用 Token 换一个 30 天的登录凭据，保存在手机的加密存储里。",
+  "webDirectUnavailable": "这台主机本身就是网页版，可用浏览器直接打开它的地址",
   "remotePairEntry": "扫码配对电脑",
   "remotePairEntryHint": "扫电脑上 Remote 插件显示的二维码，不用注册 Remote 账号（需要先登录 DeepSeek）",
   "remotePairAddComputer": "扫码添加电脑",
@@ -11646,6 +11684,7 @@
   "searchKwPluginsMarket": "插件市场,安装插件,市场,获取插件",
   "searchKwUsageStats": "统计,使用统计,匿名,隐私,数据,改进,遥测,分析",
   "searchKwQuickPanel": "左滑,快捷入口,手势,滑动,目录,自定义目录,快捷,常用入口",
+  "searchKwAddDirectHost": "直连,直连服务器,反向代理,frp,公网,HTTPS,HTTP,令牌,Token",
   "selfUpdateTransport": "安装路线",
   "selfUpdateSystem": "正常安装（默认）",
   "selfUpdateShizuku": "Shizuku",
@@ -13468,6 +13507,15 @@
   "statePasteDenied": "系统未授予粘贴权限，请重新点击粘贴按钮。",
   "statePasteBusy": "粘贴窗口尚未结束或仍在关闭，请完成或取消后重试。",
   "statePasteFailed": "无法读取剪贴板，请重试或手动输入。",
+  "stateDirectHost": "直连服务器",
+  "stateHostDirectLabel": "{name} · 直连",
+  "@stateHostDirectLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "systemActionsTitle": "系统操作",
   "systemActionsSubtitle": "让 AI 帮你打开应用和系统页面，随时可以关",
   "systemActionsReady": "已开启",
